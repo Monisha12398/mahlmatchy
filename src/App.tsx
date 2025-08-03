@@ -6,13 +6,15 @@ import PatientenFormular from './components/mahlpreps/PatientenFormular'
 import LieblingsEssen from './components/mahlpreps/LieblingsEssen'
 import UnbeliebtesEssen from './components/mahlpreps/UnbeliebtesEssen'
 
-import type { FoodItem,DislikedFood } from './components/types'
+import type { FoodItem,DislikedFood,AllergyItem } from './components/types'
+import AllergenCheck from './components/mahlpreps/AllergenCheck'
 
 const App = () => {
 
   const [patientName, setPatientName] = useState('')
   const [favoriteFoods, setFavoriteFoods] = useState<FoodItem[]>([])
   const [dislikedFoods, setDislikedFoods] = useState<DislikedFood[]>([])
+  const [allergies, setAllergies] = useState<AllergyItem[]>([])
 
   return (
    <div className="min-h-screen bg-cream-50">
@@ -44,6 +46,10 @@ const App = () => {
             dislikedFoods={dislikedFoods}
             onDislikedFoodsChange={setDislikedFoods}
            /> 
+
+           <AllergenCheck 
+            allergies={allergies}
+            onAllergiesChange={setAllergies} />
 
           </div>
         </div>
