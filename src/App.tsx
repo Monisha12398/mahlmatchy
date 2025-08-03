@@ -8,6 +8,7 @@ import UnbeliebtesEssen from './components/mahlpreps/UnbeliebtesEssen'
 
 import type { FoodItem,DislikedFood,AllergyItem } from './components/types'
 import AllergenCheck from './components/mahlpreps/AllergenCheck'
+import Notizen from './components/mahlpreps/Notizen'
 
 const App = () => {
 
@@ -15,6 +16,19 @@ const App = () => {
   const [favoriteFoods, setFavoriteFoods] = useState<FoodItem[]>([])
   const [dislikedFoods, setDislikedFoods] = useState<DislikedFood[]>([])
   const [allergies, setAllergies] = useState<AllergyItem[]>([])
+  const [additionalNotes, setAdditionalNotes] = useState('')
+
+  const handleSave = () => {
+    alert('Meal preferences saved successfully!')
+    setPatientName("")
+    setFavoriteFoods([])
+    setDislikedFoods([])
+    setAllergies([])
+    setAdditionalNotes("")
+  }
+
+
+  const isFormValid = patientName.trim().length > 0
 
   return (
    <div className="min-h-screen bg-cream-50">
@@ -50,6 +64,25 @@ const App = () => {
            <AllergenCheck 
             allergies={allergies}
             onAllergiesChange={setAllergies} />
+
+            <Notizen 
+            additionalNotes={additionalNotes}
+            onAdditionalNotesChange={setAdditionalNotes}
+          />
+
+          <div className="text-center pt-4">
+            <button 
+              onClick={handleSave} 
+              disabled={!isFormValid}
+              className={`px-8 py-3 text-white font-medium rounded-lg transition-colors ${
+                isFormValid 
+                  ? 'bg-slate-600 hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500' 
+                  : 'bg-stone-400 cursor-not-allowed'
+              }`}
+            >
+              Save Meal Preferences
+            </button>
+          </div>
 
           </div>
         </div>
