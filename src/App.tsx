@@ -3,10 +3,14 @@ import { useState } from 'react'
 // import viteLogo from '/vite.svg'
 import './App.css'
 import PatientenFormular from './components/mahlpreps/PatientenFormular'
+import LieblingsEssen from './components/mahlpreps/LieblingsEssen'
+
+import type { FoodItem } from './components/types'
 
 const App = () => {
 
   const [patientName, setPatientName] = useState('')
+  const [favoriteFoods, setFavoriteFoods] = useState<FoodItem[]>([])
 
   return (
    <div className="min-h-screen bg-cream-50">
@@ -27,6 +31,13 @@ const App = () => {
             patientName={patientName}
             onPatientNameChange={setPatientName}
           />
+          
+
+          <LieblingsEssen
+            favoriteFoods={favoriteFoods}
+            onFavoriteFoodsChange={setFavoriteFoods}
+          />
+
           </div>
         </div>
        </div>   
