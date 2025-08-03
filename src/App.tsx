@@ -4,13 +4,15 @@ import { useState } from 'react'
 import './App.css'
 import PatientenFormular from './components/mahlpreps/PatientenFormular'
 import LieblingsEssen from './components/mahlpreps/LieblingsEssen'
+import UnbeliebtesEssen from './components/mahlpreps/UnbeliebtesEssen'
 
-import type { FoodItem } from './components/types'
+import type { FoodItem,DislikedFood } from './components/types'
 
 const App = () => {
 
   const [patientName, setPatientName] = useState('')
   const [favoriteFoods, setFavoriteFoods] = useState<FoodItem[]>([])
+  const [dislikedFoods, setDislikedFoods] = useState<DislikedFood[]>([])
 
   return (
    <div className="min-h-screen bg-cream-50">
@@ -37,6 +39,11 @@ const App = () => {
             favoriteFoods={favoriteFoods}
             onFavoriteFoodsChange={setFavoriteFoods}
           />
+
+          <UnbeliebtesEssen
+            dislikedFoods={dislikedFoods}
+            onDislikedFoodsChange={setDislikedFoods}
+           /> 
 
           </div>
         </div>

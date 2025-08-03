@@ -41,7 +41,7 @@ const LieblingsEssen = ({ favoriteFoods, onFavoriteFoodsChange }: LieblingsEssen
     <div className="bg-white rounded-lg border border-cream-300 shadow-sm">
       <div className="p-6">
         <div className="flex items-center gap-2 mb-2">
-          <Heart className="w-5 h-5 text-red-800" />
+          <Heart className="w-7 h-7 text-red-800" />
           <h3 className="text-xl font-semibold text-stone-800">Favorite Foods</h3>
         </div>
         <p className="text-sm text-stone-600 mb-4">
